@@ -231,7 +231,7 @@ class EvidencePropagate:
                             None,
                         )
                         if conf is not None:
-                            return float(conf)
+                            return float(str(conf))
         return 0.70
 
     def _set_edge_confidence(self, edge, new_confidence: float) -> None:

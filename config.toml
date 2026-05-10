@@ -1,0 +1,47 @@
+# Renzero Brain — Configuration
+# Copy this file to config.toml, fill in your API key, then run:
+#   python -m renzero_brain run
+#
+# Minimum required: minimax_api_key under [llm]
+# ─────────────────────────────────────────────
+
+[llm]
+# ★ MiniMax 2.7 (primary LLM — set your key here)
+minimax_api_key  = ""                       # <-- 填入 MiniMax API Key
+minimax_base_url = "https://api.minimax.chat/v1"
+minimax_model    = "MiniMax-Text-01"        # MiniMax 2.7 / Text-01
+
+# Kimi (backup, optional)
+kimi_api_key     = "dummy"
+kimi_base_url    = "https://api.moonshot.cn/v1"
+kimi_model       = "moonshot-v1-8k"
+
+timeout_sec      = 90
+max_retries      = 1
+
+[pipeline]
+output_dir         = "brain"
+db_path            = "brain/renzero.db"
+min_signals        = 5
+max_layer_failures = 2
+parallel_layers    = true
+
+# ─── Signal Feeds ────────────────────────────────────────────
+feeds = [
+  "https://www.semianalysis.com/feed",
+  "https://semiengineering.com/feed/",
+  "https://asia.nikkei.com/rss/feed/tnews",
+  "https://www.digitimes.com/rss/rss.asp",
+  "https://interconnects.ai/feed",
+  "https://spectrum.ieee.org/feeds/feed.rss",
+  "https://techcrunch.com/feed/",
+  "https://www.theverge.com/rss/index.xml",
+  "https://venturebeat.com/feed/",
+  "https://www.wired.com/feed/rss",
+  "https://arstechnica.com/feed/",
+  "https://feeds.reuters.com/reuters/technologyNews",
+  "https://www.federalregister.gov/api/v1/articles.rss?conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
+  "https://www.leiphone.com/feed",
+  "https://ai.36kr.com/feed",
+  "https://www.jiqizhixin.com/rss",
+]

@@ -276,7 +276,7 @@ class SynthesisAgent(BaseAgent):
         consensus: dict,
         layer_analyses: list[dict],
         date_str: str,
-        active_designs: list = None,
+        active_designs: list | None = None,
     ) -> dict:
         prompt = self._build_prompt(
             signals, consensus=consensus,
@@ -298,7 +298,7 @@ class SynthesisAgent(BaseAgent):
         consensus: dict,
         layer_analyses: list[dict],
         date_str: str,
-        active_designs: list = None,
+        active_designs: list | None = None,
     ) -> str:
         layer_summary = "\n".join(
             f"  {a['layer_id']}: {a['trend_direction']} | "

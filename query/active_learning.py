@@ -303,7 +303,7 @@ _FALLBACK_TEMPLATES = [
 ]
 
 
-def _get_templates(source_label: str, target_label: str) -> list[tuple]:
+def _get_templates(source_label: str, target_label: str) -> list[tuple[PredictionNodeType, int, str, str, str]]:
     """Return templates for this edge pair, with fallback."""
     return _TEMPLATES.get(
         (source_label.lower(), target_label.lower()),
@@ -452,6 +452,7 @@ class ActiveLearningPlanner:
                 selected_horizon  = h_days
 
             node_type, h_days, stmt_tpl, metric_tpl, source = selected_template
+            assert selected_horizon is not None
             fdate = now + timedelta(days=selected_horizon)
 
             # Render template
@@ -469,6 +470,7 @@ class ActiveLearningPlanner:
             critical_bonus = 1.5 if rec.on_critical_chain else 1.0
             priority_score = eig * (1.0 + alignment) * critical_bonus
 
+            assert selected_horizon is not None
             designs.append(PredictionDesign(
                 source_label=rec.subject_label,
                 target_label=rec.object_label,
