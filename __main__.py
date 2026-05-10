@@ -179,10 +179,10 @@ async def cmd_load_domain(container, args) -> int:
 
 async def cmd_serve(container, args) -> int:
     """Start the Provenance Browser web UI."""
-    from renzero_brain.run.server import run_server
+    from renzero_brain.run.server import serve_async
     print(f"\nProvenance Browser starting at http://localhost:{args.port}")
     print("Press Ctrl+C to stop.\n")
-    run_server(container, port=args.port)
+    await serve_async(container, port=args.port)
     return 0
 
 

@@ -622,8 +622,15 @@ def _first_float(engine, subject, predicate):
     return None
 
 
-def run_server(container, host: str = "0.0.0.0", port: int = 7788):
+async def serve_async(container, host: str = "0.0.0.0", port: int = 7788):
     import uvicorn
     app = create_app(container)
     _log.info("Provenance Browser: http://localhost:%d", port)
-    uvicorn.run(app, host=host, port=port, log_level="warning")
+    config = uvicorn.Config(app, host=host, port=port, log_level="warning")
+    server = uvicorn.Server(config)
+    await server.serve()
+
+
+def run_server(container, host: str = "0.0.0.0", port: int = 7788):
+    import asyncio
+    asyncio.run(serve_async(container, host=host, port=port))
