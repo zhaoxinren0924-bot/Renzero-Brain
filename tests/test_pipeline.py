@@ -230,6 +230,7 @@ class TestMockLLMAgents(unittest.TestCase):
             return loop.run_until_complete(coro)
         finally:
             loop.close()
+            asyncio.set_event_loop(None)
 
     def test_layer_agent_returns_valid_schema_dict(self):
         agent = LayerAgent(self.llm, "L2")
