@@ -98,7 +98,7 @@ renzero_brain/
 +-- bridge/           # Asserter -- high-level domain-language API
 +-- query/            # Semantic queries over the inferred world model
 +-- persistence/      # SQLite store + Turtle import/export
-+-- tests/            # 18 unit tests covering all subsystems
++-- tests/            # 230 unit tests covering all subsystems
 +-- examples/         # Daily workflow end-to-end demo
 ```
 
@@ -140,7 +140,7 @@ cd /path/containing/renzero_brain
 python -m unittest renzero_brain.tests.test_engine -v
 ```
 
-All 18 tests pass:
+All 230 tests pass:
 - T-Box construction (concepts, relations, properties, archetypes)
 - Validation (unknown concepts, domain/range violations, alpha band invariants,
   disagreement gate, entailment threshold)
@@ -148,6 +148,42 @@ All 18 tests pass:
   symmetric contradiction)
 - Query interface (judgments above threshold)
 - Persistence (round-trip, telemetry, source reliability EMA)
+- Pipeline (full daily pipeline end-to-end with mock LLM)
+- Evolution gradient (failure taxonomy, natural gradient, pipeline contribution)
+- Active learning (causal signal design, irreversible value)
+- Seed (entity coverage, relation coverage, inference correctness)
+
+## CLI commands
+
+```bash
+python -m renzero_brain seed-info       # Print domain seed statistics
+python -m renzero_brain cascade         # Print active cross-layer cascades
+python -m renzero_brain gradient        # Print evolution gradient report
+python -m renzero_brain domain-template # Print a blank domain YAML template
+python -m renzero_brain health          # Print agent health report
+```
+
+## Web UI (Provenance Browser)
+
+Start the browser:
+
+```bash
+python -m renzero_brain serve --port 7788
+```
+
+Then open `http://localhost:7788`.
+
+Endpoints:
+- `GET /` - Single-page UI
+- `GET /api/status` - Engine stats
+- `GET /api/judgments` - All judgments
+- `GET /api/cascades` - Active cascades
+- `GET /api/gradient` - Evolution gradient report
+
+Smoke test:
+```bash
+curl http://localhost:7788
+```
 
 ## Run the demo
 
@@ -185,6 +221,34 @@ Recommended integration:
    `engine.query.*` calls.
 4. Run `engine.run_inference()` at the end of each daily pipeline.
 5. Persist via `SqliteStore.save_engine(engine)` for the operational store.
+
+## Evolution Gradient
+
+The `run/evolution_gradient.py` module provides three evolutionary shortcuts
+that replace random search with gradient-directed improvement:
+
+1. **Failure Gradient** -- Maps failure type distribution (TIMING, DIRECTION,
+   MAGNITUDE, SCOPE, CONSENSUS, SIGNAL) to concrete parameter adjustment
+   directions. Each failure type points at a specific parameter class and
+   expected ROI.
+
+2. **Natural Gradient Updater** -- Replaces fixed-step confidence updates with
+   variable steps calibrated by Fisher Information. Edges with few verifications
+   get larger steps; well-estimated edges get tiny steps. Converges faster than
+   fixed-step and respects [FLOOR, CEIL] bounds.
+
+3. **Pipeline Contribution Analyzer** -- Uses telemetry data to estimate which
+   Agent has the highest Jacobian contribution to prediction failures. The
+   binding-constraint Agent gets evolutionary priority.
+
+4. **Causal Edge Entropy Analyzer** -- Identifies highest-uncertainty causal
+   edges on critical paths. High entropy + few verifications + on critical
+   path = highest-value target for new measurement investment.
+
+Run the report:
+```bash
+python -m renzero_brain gradient
+```
 
 ## Performance notes
 

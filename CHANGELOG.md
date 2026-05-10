@@ -20,6 +20,16 @@ Code review fixes from external review.
 
   Regression test: `test_custom_rule_owns_causal_derivation_provenance`.
 
+- **Web UI CLI startup under async dispatcher.** The `serve` command
+  previously called `uvicorn.run()` inside an already-running async
+  event loop (from `asyncio.run(main_async())`), causing
+  `RuntimeError: asyncio.run() cannot be called from a running event loop`.
+
+  Fix: introduced `serve_async()` in `run/server.py` using
+  `uvicorn.Config` + `uvicorn.Server` with `await server.serve()`,
+  and updated `__main__.py` to await it directly. The synchronous
+  `run_server()` wrapper remains for non-async callers.
+
 ### Packaging
 
 - Added `pyproject.toml` (PEP 621) declaring runtime + dev dependencies
