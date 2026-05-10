@@ -1,0 +1,52 @@
+[build-system]
+requires      = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name            = "renzero-brain"
+version         = "1.0.1"
+description     = "Production-grade ontology engine for the Renzero Brain Cognitive Alpha system"
+readme          = "README.md"
+requires-python = ">=3.10"
+license         = { text = "Proprietary" }
+authors         = [{ name = "Ren" }]
+keywords        = ["ontology", "rdf", "owl", "knowledge-graph", "ai-infrastructure"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "rdflib>=7.0,<8.0",
+    "owlrl>=6.0,<8.0",
+    "pydantic>=2.0,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/your-org/renzero-brain"
+
+[tool.setuptools.packages.find]
+include = ["renzero_brain*"]
+exclude = ["renzero_brain.tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["renzero_brain/tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
