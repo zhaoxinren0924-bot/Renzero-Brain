@@ -30,6 +30,10 @@ Key capabilities:
 
 ## Installation
 
+Python 3.10+ required. Runtime deps are pinned in `requirements.txt` and `pyproject.toml`.
+
+### Linux / macOS (bash)
+
 Quickest path (creates venv, installs deps, inits clean git repo, runs tests):
 
 ```bash
@@ -39,13 +43,28 @@ bash setup.sh
 Manual install:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 # or as a package:
 pip install -e .
 ```
 
-Python 3.10+. Runtime deps are pinned in `requirements.txt` and `pyproject.toml`.
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+# or as a package:
+pip install -e .
+```
+
+Run the tests:
+
+```powershell
+python -m unittest discover -s tests -v
+```
 
 ## Quick start
 

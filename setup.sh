@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Bootstrap the Renzero Brain ontology engine in a clean working tree.
 #
+# NOTE: This script is for Linux/macOS (bash). Windows users should
+# follow the PowerShell instructions in README.md instead.
+#
 # What this does:
 #   1. Refuse to run inside an existing git repo (avoids the "git scans
 #      C:/Users/13826/" situation flagged in review).
@@ -10,6 +13,8 @@
 #   5. Run the test suite to confirm everything works.
 #
 # Usage:  bash setup.sh
+#
+# Windows (PowerShell): see README.md "Installation" section.
 
 set -euo pipefail
 
